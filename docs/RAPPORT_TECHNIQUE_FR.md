@@ -71,4 +71,4 @@ auth       sufficient                  pam_fprintd.so
 ## 🏆 CONCLUSION
 Le lecteur `04f3:0c8e` est désormais parfaitement utilisable au quotidien. Le problème principal était une différence de protocole pour la commande identification (nécessité de cibler l'index) et une étape de nettoyage (wipe) manquante avant l'enrôlement.
 
-**Merci d'avoir persévéré !**
+**Merci !**
