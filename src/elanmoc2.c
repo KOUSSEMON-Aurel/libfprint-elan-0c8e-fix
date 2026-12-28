@@ -556,7 +556,7 @@ elanmoc2_identify_run_state (FpiSsm *ssm, FpDevice *device)
                     fpi_device_get_current_action (device) == FPI_DEVICE_ACTION_IDENTIFY)
                   {
                     g_clear_error (&error);
-                    elanmoc2_identify_verify_report (device, NULL, NULL);
+                    elanmoc2_identify_verify_report (device, NULL, &error);
                     elanmoc2_identify_verify_complete (device, NULL);
                   }
                 else
