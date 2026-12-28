@@ -552,7 +552,17 @@ elanmoc2_identify_run_state (FpiSsm *ssm, FpDevice *device)
               }
             else
               {
-                elanmoc2_identify_verify_complete (device, g_steal_pointer (&error));
+                if (g_error_matches (error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_DATA_NOT_FOUND) &&
+                    fpi_device_get_current_action (device) == FPI_DEVICE_ACTION_IDENTIFY)
+                  {
+                    g_clear_error (&error);
+                    elanmoc2_identify_verify_report (device, NULL, NULL);
+                    elanmoc2_identify_verify_complete (device, NULL);
+                  }
+                else
+                  {
+                    elanmoc2_identify_verify_complete (device, g_steal_pointer (&error));
+                  }
                 fpi_ssm_mark_completed (g_steal_pointer (&self->ssm));
               }
             break;
