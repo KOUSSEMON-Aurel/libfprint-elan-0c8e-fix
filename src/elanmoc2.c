@@ -80,8 +80,15 @@ elanmoc2_cmd_usb_receive_callback (FpiUsbTransfer *transfer, FpDevice *device, g
     }
   else if (transfer->actual_length > 0 && transfer->buffer[0] != 0x40)
     {
+      fp_warn ("Unexpected USB header: len=%d data=%02x %02x %02x %02x",
+               transfer->actual_length,
+               transfer->buffer[0],
+               transfer->actual_length > 1 ? transfer->buffer[1] : 0,
+               transfer->actual_length > 2 ? transfer->buffer[2] : 0,
+               transfer->actual_length > 3 ? transfer->buffer[3] : 0);
       fpi_ssm_mark_failed (g_steal_pointer (&self->ssm), fpi_device_error_new_msg (FP_DEVICE_ERROR_PROTO,
-                                                                                   "Error receiving data from sensor"));
+                                                                                   "Error receiving data from sensor (got 0x%02x)",
+                                                                                   transfer->buffer[0]));
     }
   else
     {
@@ -370,9 +377,9 @@ elanmoc2_get_finger_error (FpiDeviceElanMoC2 *self, GError **error)
       return TRUE;
 
     case ELANMOC2_RESP_NOT_ENROLLED:
-      *error = fpi_device_error_new_msg (FP_DEVICE_ERROR_DATA_NOT_FOUND,
+      *error = fpi_device_retry_new_msg (FP_DEVICE_RETRY_GENERAL,
                                          "Finger not recognized");
-      return FALSE;
+      return TRUE;
 
     case ELANMOC2_RESP_MAX_ENROLLED_REACHED:
       *error = fpi_device_error_new_msg (FP_DEVICE_ERROR_DATA_FULL,
