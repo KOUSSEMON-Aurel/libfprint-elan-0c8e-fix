@@ -377,9 +377,9 @@ elanmoc2_get_finger_error (FpiDeviceElanMoC2 *self, GError **error)
       return TRUE;
 
     case ELANMOC2_RESP_NOT_ENROLLED:
-      *error = fpi_device_retry_new_msg (FP_DEVICE_RETRY_GENERAL,
+      *error = fpi_device_error_new_msg (FP_DEVICE_ERROR_GENERAL,
                                          "Finger not recognized");
-      return TRUE;
+      return FALSE;
 
     case ELANMOC2_RESP_MAX_ENROLLED_REACHED:
       *error = fpi_device_error_new_msg (FP_DEVICE_ERROR_DATA_FULL,
